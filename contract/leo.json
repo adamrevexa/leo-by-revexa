@@ -1,0 +1,959 @@
+{
+  "server": "https://revexa.io/api/mcp/leo",
+  "tools": [
+    {
+      "name": "leo_today",
+      "title": "What to do today",
+      "description": "Answers what a salesperson should do today or who to contact first. One ordered list with what is closest to a booked meeting first: meetings in the next two days, replies that wait for an answer (what the lead wrote and Leo's suggested answer), people who said yes to a meeting but have no booked time, meetings that need an outcome, and the hottest waiting leads with their message. Each item says why, with the signal's date and source, and next holds the tool and arguments that act on it. Reads only; nothing is sent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "What to do today",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "leo_prepare",
+      "title": "Prepare for a meeting",
+      "description": "The facts for a meeting or a call with one lead, by meeting_id, lead_id, reply_id or company: why now (the signal with date and source), the conversation so far, the company's size, industry and dated events, others Leo knows there, your own notes, and what is missing. A short briefing, talking points and questions can be written from these facts; missing lists what Leo does not know. Reads only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "The meeting, from leo_today."
+          },
+          "lead_id": {
+            "type": "string",
+            "description": "The lead, from leo_today or leo_leads."
+          },
+          "reply_id": {
+            "type": "string",
+            "description": "The reply, from leo_replies."
+          },
+          "company": {
+            "type": "string",
+            "description": "The company's name or domain, when no id is at hand."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Prepare for a meeting",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "leo_more_like",
+      "title": "Find more like a customer",
+      "description": "Turns your best customers into a mission: Leo looks at one to five customer websites, or the won deals in your connected CRM, works out what they share (what they do, industry, size) and proposes a mission that looks for more companies like them. Returns a preview with the conditions and a proposal_id; the mission starts only when leo_mission is called with that proposal_id and confirm: true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "websites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "description": "Websites of customers you want more of, for example company.com."
+          },
+          "won_deals": {
+            "type": "boolean",
+            "description": "true uses the won deals in the connected CRM instead of websites."
+          },
+          "also": {
+            "type": "string",
+            "description": "Anything the person added in their own words, for example only companies that are hiring. Left out when they added nothing."
+          },
+          "target_leads": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "How many leads the mission should hand over, when the person said a number."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find more like a customer",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "leo_status",
+      "title": "Leo's status",
+      "description": "The current state of Leo in your Revexa workspace: whether Leo is running, the plan with leads left and extra lead credits (searches never use credits), connected channels, what waits for you in the Inbox, the missions with their funnel, and company searches started from your AI app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Leo's status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "leo_connect",
+      "title": "Links to connect channels",
+      "description": "Which channels are connected (LinkedIn, mailbox, CRM, iMessage or Slack) and the revexa.io links where you connect them or choose a plan. connect linkedin connects a LinkedIn profile right from here in two steps: a preview with the consent and a proposal_id, then the same tool with proposal_id and confirm: true gives a sign-in link to LinkedIn (valid 30 minutes); signing in happens on LinkedIn's own page, never in the chat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "connect": {
+            "type": "string",
+            "enum": [
+              "linkedin"
+            ],
+            "description": "Start connecting a LinkedIn profile."
+          },
+          "proposal_id": {
+            "type": "string",
+            "description": "The proposal_id from the preview, to carry it out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true together with proposal_id carries out the proposal."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Links to connect channels",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "leo_setup",
+      "title": "Set up who Leo looks for",
+      "description": "Two steps. For a new workspace, give website: Leo reads the site and works out who you sell to (one analysis per account, up to about two minutes). For a workspace that is set up, give change: who you sell to, changed in your own words (for example markets, company sizes, roles or industries to add or leave out); the preview lists each change. The first call returns a preview and a proposal_id; nothing is analysed or saved until the same tool is called with proposal_id and confirm: true. Proposals expire after 15 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "website": {
+            "type": "string",
+            "description": "Your company's website, for example yourcompany.com (new workspace)."
+          },
+          "change": {
+            "type": "string",
+            "description": "How who you sell to should change, in your own words (at most 600 characters)."
+          },
+          "proposal_id": {
+            "type": "string",
+            "description": "The proposal_id from the preview, to carry it out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true together with proposal_id carries out the proposal."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Set up who Leo looks for",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "leo_find_companies",
+      "title": "Find buy-ready companies",
+      "description": "Searches now for companies that match a description in words (industry, size, market, or what they are doing, such as hiring salespeople or raising money). What the description says companies are doing is a requirement: only companies where Leo has proof of it are returned, and with none the answer says so. Without such a requirement, up to five new companies that fit are returned, those with a fresh buying signal first (signal_date when the source gives the day; the rest are marked no_fresh_signal_yet), with why each fits and the buyer roles Leo contacts. leo_get_leads finds people at the ones you pick. Nobody is contacted and who Leo looks for does not change. A search that is not finished within about 50 seconds returns a job_id; the same tool with job_id returns the result. Shares the daily search limit with the Leo chat on revexa.io.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Which companies to look for, in words (at most 600 characters)."
+          },
+          "job_id": {
+            "type": "string",
+            "description": "The job_id of a search that was still running."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "How many leads you want in total (default 5). Above 5, the first five come now and the rest come as a proposal (leo_mission with proposal_id and confirm: true). Once confirmed, Leo hunts for them right away and hands them over within hours instead of spreading them over the month, up to the leads your plan has left; LinkedIn invites still go out at a safe pace."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find buy-ready companies",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "leo_search_database",
+      "title": "Search companies Leo already knows",
+      "description": "Looks up companies in Leo's shared company database right away, with filters: industry, words, country, city, size, role, buying signal or one company by name. Returns how many match, how many have a signal now, and up to 25 of them, with people only as roles and counts. These companies are not checked against who you sell to. Nothing is changed and no credits are used; leo_get_leads finds people at the ones you pick.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "industries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "description": "As LinkedIn writes them, for example Financial Services."
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "description": "Words in the company's name or description, for example fintech."
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20
+          },
+          "city": {
+            "type": "string"
+          },
+          "employees_min": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "employees_max": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "signal": {
+            "type": "string",
+            "enum": [
+              "hiring",
+              "growth",
+              "funding",
+              "any"
+            ],
+            "description": "Only companies with this signal in the last 60 days."
+          },
+          "titles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "description": "Only companies where Leo knows someone with such a title."
+          },
+          "company": {
+            "type": "string",
+            "description": "One company, by name or domain."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search companies Leo already knows",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "leo_get_leads",
+      "title": "Get leads at chosen companies",
+      "description": "Finds the right people at companies from the latest list shown by leo_find_companies or leo_search_database: name them in companies, or all: true. Leo checks that each company fits you first. Two steps: the first call returns a preview with the most leads and credits it can use and a proposal_id, and nothing starts until the same tool is called with proposal_id and confirm: true. It then returns an order_id; the same tool with order_id shows the result per company. The leads land in leo_leads, and nobody is contacted outside your usual approvals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 25,
+            "description": "Names or domains from the latest list."
+          },
+          "all": {
+            "type": "boolean",
+            "description": "true takes every company in the latest list."
+          },
+          "even_if_not_fit": {
+            "type": "boolean",
+            "description": "true takes companies Leo already checked and found not to fit."
+          },
+          "order_id": {
+            "type": "string",
+            "description": "The order_id of an earlier order, to see its result."
+          },
+          "proposal_id": {
+            "type": "string",
+            "description": "The proposal_id from the preview, to carry it out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true together with proposal_id carries out the proposal."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get leads at chosen companies",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "leo_mission",
+      "title": "Create or change a mission",
+      "description": "A mission is a search Leo runs for a while next to who you sell to, for example 50 fintech companies in Norway that are hiring SDRs. action create: describe the companies in words, with optional cadence, duration and target_leads; it returns a preview and a proposal_id, and the mission starts only when the same tool is called with proposal_id and confirm: true. What the description says companies are doing (hiring salespeople, raising money, growing, advertising) is a requirement, shown in the preview: companies without proof of it are never delivered. With target_leads Leo hunts right away and the mission runs until they are handed over; without it, it runs for the duration. One mission proposal waits at a time, so confirm one before asking for the next. The other actions act on mission_id from leo_status. pause, resume, extend (with duration), priority (high, normal or low) and set_target (target_leads, 0 for no limit) apply right away. outreach sets the mission's channels and writing_notes (without either it shows them); outreach, end and remove take two steps, like create. How many missions run at once depends on the plan. sequence shows the mission's steps (connection request, LinkedIn messages, emails and follow-ups), or with sequence_words builds a draft from the customer's words; a draft with questions can't be saved until they are answered, and facts, links and prices are never made up.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "pause",
+              "resume",
+              "end",
+              "extend",
+              "priority",
+              "set_target",
+              "outreach",
+              "sequence",
+              "remove"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "create: which companies the mission looks for, in words (at most 600 characters)."
+          },
+          "cadence": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly"
+            ]
+          },
+          "duration": {
+            "type": "string",
+            "enum": [
+              "2w",
+              "1m",
+              "3m",
+              "open"
+            ],
+            "description": "2 weeks, 1 month, 3 months or until stopped."
+          },
+          "target_leads": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "create and set_target: the mission ends by itself after this many leads."
+          },
+          "channels": {
+            "type": "string",
+            "enum": [
+              "both",
+              "mail",
+              "linkedin"
+            ],
+            "description": "outreach: which channels the mission uses."
+          },
+          "writing_notes": {
+            "type": "string",
+            "description": "outreach: what Leo should follow when he writes for this mission, such as the offer, the tone or words to avoid (at most 1,200 characters)."
+          },
+          "sequence_words": {
+            "type": "string",
+            "description": "sequence: how the mission should reach out, or what to change in it, in the customer's own words: channels, how many follow-ups, the days between them and what each should say (at most 1,500 characters). Leave it out to see the steps."
+          },
+          "mission_id": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "high",
+              "normal",
+              "low"
+            ]
+          },
+          "proposal_id": {
+            "type": "string",
+            "description": "The proposal_id from the preview, to carry it out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true together with proposal_id carries out the proposal."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create or change a mission",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "leo_leads",
+      "title": "List leads",
+      "description": "Your leads, filtered by mission and status. Each lead has the company, the buyer's role, the signal type and date, heat from 0 to 3 (with the new plans also buy_ready from 1 to 4: 1 fits with no signal, 2 fits and something is moving, 3 buy-ready, 4 very buy-ready), the match score and a link that opens it in Revexa; detail detailed adds the signal at company level and Leo's angle. status waiting lists what waits in your Inbox, each with a card_id for leo_review and the message, with the person's name written as {first name}. Names, email addresses, phone numbers, profile links, photos and cities are never included. At most 25 per page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mission_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "waiting",
+              "active",
+              "contacted",
+              "replied",
+              "meeting",
+              "saved",
+              "closed",
+              "all"
+            ],
+            "default": "active"
+          },
+          "company": {
+            "type": "string",
+            "description": "Only leads at companies whose name or domain contains this."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "hottest",
+              "newest",
+              "best_match"
+            ],
+            "default": "hottest"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "concise",
+              "detailed"
+            ],
+            "default": "concise"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List leads",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "leo_review",
+      "title": "Send, skip or rewrite a waiting lead",
+      "description": "Acts on what waits in your Inbox (card_id from leo_leads with status waiting). approve sends one card (a connection request, a LinkedIn message or an email); approve_many sends several new leads at once, those in card_ids or the first 25 waiting, and the preview shows every message; skip sets it aside, with an optional reason; never_contact stops all contact with the person for good; rewrite changes the message from an instruction, or to your exact new_text (write {first name} where the name goes), and sends nothing; undo reverses your latest skip. Two steps: the first call returns a preview and a proposal_id, and nothing happens until the same tool is called with proposal_id and confirm: true. A message to someone in Germany is approved on its own, one at a time, and never sent automatically or with approve_many.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "approve_many",
+              "skip",
+              "never_contact",
+              "rewrite",
+              "undo"
+            ]
+          },
+          "card_id": {
+            "type": "string"
+          },
+          "card_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 25,
+            "description": "approve_many: which cards (default: the first 25 that wait)."
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "wrong_business",
+              "wrong_size",
+              "wrong_role",
+              "known",
+              "timing",
+              "weak_signal",
+              "draft_wrong",
+              "competitor"
+            ],
+            "description": "skip: why, as one of the keys."
+          },
+          "reason_words": {
+            "type": "string",
+            "description": "skip: why, in your own words (at most 300 characters)."
+          },
+          "instruction": {
+            "type": "string",
+            "description": "rewrite: how to change the message (at most 400 characters)."
+          },
+          "new_text": {
+            "type": "string",
+            "description": "rewrite: the exact new message."
+          },
+          "proposal_id": {
+            "type": "string",
+            "description": "The proposal_id from the preview, to carry it out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true together with proposal_id carries out the proposal."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Send, skip or rewrite a waiting lead",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "leo_replies",
+      "title": "Replies from leads",
+      "description": "Replies from leads that wait for you, with Leo's classification (wants a meeting, interested, objection, or a follow up they asked for) and Leo's draft answer, each with a reply_id for leo_reply. lead_wrote is what the lead wrote (only the new part, without the signature), with names written as {first name} or {name} and email addresses, phone numbers, profile links and cities taken out. Each reply has a link that opens it in Revexa.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Replies from leads",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "leo_reply",
+      "title": "Send or edit Leo's answer",
+      "description": "send sends Leo's answer to one reply (reply_id from leo_replies); edit replaces the answer with your exact new_text (write {first name} where the name goes) and sends nothing; skip takes the reply out of the Inbox without answering. Two steps: the first call returns a preview and a proposal_id, and nothing is sent or saved until the same tool is called with proposal_id and confirm: true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "send",
+              "edit",
+              "skip"
+            ]
+          },
+          "reply_id": {
+            "type": "string"
+          },
+          "new_text": {
+            "type": "string",
+            "description": "edit: the exact new answer."
+          },
+          "proposal_id": {
+            "type": "string",
+            "description": "The proposal_id from the preview, to carry it out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true together with proposal_id carries out the proposal."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Send or edit Leo's answer",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "leo_control",
+      "title": "Control Leo",
+      "description": "Changes how Leo works. pause (optional until, a date YYYY-MM-DD) and resume stop or start Leo's outreach; exclude_company stops all contact with everyone at a company for good; set_approval with value approve makes an action type wait for your approval (turning on automatic sending is only possible in the Revexa portal); people_per_company sets one, or everyone with a role you sell to; note saves a note Leo follows in messages to a company or to the person behind a lead_id; notes lists the notes and forget_note (note_id) removes one; more_people finds more people at a company where you already have a lead; morning_brief turns the morning summary in iMessage or Slack on or off; lead_delivery with value all_now hands over all of the plan's leads left this period right away (for doing the outreach yourself), and spread (the default) spreads them over the month. pause, resume, exclude_company, note, forget_note, more_people and people_per_company everyone take two steps: a preview with a proposal_id (for note: how many waiting messages Leo will rewrite), then the same tool with proposal_id and confirm: true. set_goal sets or changes the one outreach goal (for example 20 meetings by a date) and returns the plan to reach it; changing only the number or date of the current goal keeps what is reached so far. clear_goal removes it, in two steps. leo_status shows the goal and how it goes. meetings lists meetings that have passed and wait for whether they took place; meeting_outcome records it (it counts under results). timezone sets the platform timezone (quiet hours, the morning brief; leads are contacted in their own working hours either way). message_settings shows or changes where and when Leo messages you on his own, and urgent things by email when no chat channel is connected; without arguments it shows them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "pause",
+              "resume",
+              "exclude_company",
+              "set_approval",
+              "people_per_company",
+              "note",
+              "notes",
+              "forget_note",
+              "more_people",
+              "morning_brief",
+              "lead_delivery",
+              "set_goal",
+              "clear_goal",
+              "meetings",
+              "meeting_outcome",
+              "timezone",
+              "message_settings"
+            ]
+          },
+          "meeting_id": {
+            "type": "string",
+            "description": "meeting_outcome: the meeting, from meetings."
+          },
+          "held": {
+            "type": "boolean",
+            "description": "meeting_outcome: true when the meeting took place, false when it didn't."
+          },
+          "place": {
+            "type": "string",
+            "description": "timezone: the city or country as the customer wrote it."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "timezone: the IANA zone for the place, for example Europe/London."
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "imessage",
+              "slack",
+              "both",
+              "auto"
+            ],
+            "description": "message_settings: where Leo messages the customer on his own (auto = where they last wrote)."
+          },
+          "quiet_from": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23,
+            "description": "message_settings: quiet hours start, whole hour in the platform timezone."
+          },
+          "quiet_to": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23,
+            "description": "message_settings: quiet hours end."
+          },
+          "weekends": {
+            "type": "boolean",
+            "description": "message_settings: true = also Saturdays and Sundays."
+          },
+          "urgent_by_mail": {
+            "type": "boolean",
+            "description": "message_settings: urgent things by email when neither iMessage nor Slack is connected."
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "meetings",
+              "positive_replies",
+              "contacted"
+            ],
+            "description": "set_goal: what the goal counts."
+          },
+          "target": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "set_goal: how many."
+          },
+          "by": {
+            "type": "string",
+            "description": "set_goal: the end date, YYYY-MM-DD, 7 to 366 days ahead."
+          },
+          "restart": {
+            "type": "boolean",
+            "description": "set_goal: true starts counting from today even when only the number or date changes."
+          },
+          "until": {
+            "type": "string",
+            "description": "pause: the day Leo starts again by himself, YYYY-MM-DD."
+          },
+          "company": {
+            "type": "string",
+            "description": "exclude_company, more_people or note: the company's name or domain."
+          },
+          "note_id": {
+            "type": "string",
+            "description": "forget_note: the note, from notes."
+          },
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "cold_email",
+              "reply_response",
+              "linkedin_invite",
+              "linkedin_dm"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "auto",
+              "one",
+              "everyone",
+              "spread",
+              "all_now"
+            ]
+          },
+          "lead_id": {
+            "type": "string",
+            "description": "note: the lead the note is about."
+          },
+          "note": {
+            "type": "string",
+            "description": "note: what Leo should follow, in your own words (at most 400 characters)."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "company",
+              "person"
+            ],
+            "description": "note: the whole company, or only the person."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "morning_brief: on or off."
+          },
+          "proposal_id": {
+            "type": "string",
+            "description": "The proposal_id from the preview, to carry it out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true together with proposal_id carries out the proposal."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Control Leo",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "leo_report",
+      "title": "Leo's results",
+      "description": "Results for a period (7d, 30d or all): contacted, replies, positive replies and meetings, the funnel per mission (found, approved, contacted, replies, meetings), and which signal types and buyer roles get replies. Also the competitors that came up most often among the people Leo checked, and the numbers per customer type, for the last 30 days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "7d",
+              "30d",
+              "all"
+            ],
+            "default": "30d"
+          },
+          "mission_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Leo's results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "leo_watch",
+      "title": "Watches",
+      "description": "Things Leo tells you about from now on. list shows your watches, watched companies and watched LinkedIn pages. create sets up a watch from a description in your own words of what should happen at which companies (for example a SaaS company in Germany gets a new CRO, or fintech companies in Norway raise money): the first call returns how Leo reads it and a proposal_id, and nothing is watched until the same tool is called with proposal_id and confirm: true. At most five watches. pause, resume and notify (push = right away, digest = in the morning brief, off) apply right away to watch_id; remove goes in two steps. add_company watches one company (name, domain or LinkedIn company page; up to 200) and Leo tells you when it shows a buying signal; add_page watches a LinkedIn profile or company page and Leo reads who engages with each new post. remove_company and remove_page go in two steps. Who Leo looks for every day never changes here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "create",
+              "pause",
+              "resume",
+              "remove",
+              "notify",
+              "add_company",
+              "remove_company",
+              "add_page",
+              "remove_page"
+            ],
+            "default": "list"
+          },
+          "description": {
+            "type": "string",
+            "description": "create: what should happen and at which companies, in the customer's own words."
+          },
+          "watch_id": {
+            "type": "string",
+            "description": "pause, resume, remove or notify: the watch, from list."
+          },
+          "notify": {
+            "type": "string",
+            "enum": [
+              "push",
+              "digest",
+              "off"
+            ]
+          },
+          "company": {
+            "type": "string",
+            "description": "add_company or remove_company: the company's name, domain or LinkedIn company page."
+          },
+          "company_id": {
+            "type": "string",
+            "description": "remove_company: the company, from list."
+          },
+          "url": {
+            "type": "string",
+            "description": "add_page: the LinkedIn profile or company page address."
+          },
+          "page_id": {
+            "type": "string",
+            "description": "remove_page: the page, from list."
+          },
+          "proposal_id": {
+            "type": "string",
+            "description": "The proposal_id from the preview, to carry it out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "true together with proposal_id carries out the proposal."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Watches",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "name": "today",
+      "title": "What should I do today?",
+      "description": "Your day in order, closest to a booked meeting first.",
+      "arguments": []
+    },
+    {
+      "name": "prepare_meeting",
+      "title": "Prepare me for a meeting",
+      "description": "Why now, what they wrote, what to say and what to ask.",
+      "arguments": [
+        {
+          "name": "company",
+          "description": "The company you are meeting. Leave empty for the next meeting.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "more_like_this_customer",
+      "title": "Find more like this customer",
+      "description": "One good customer becomes a mission that finds more like it.",
+      "arguments": [
+        {
+          "name": "website",
+          "description": "The customer's website, for example company.com. Leave empty to use the won deals in your CRM.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "more_meetings",
+      "title": "How do I get more meetings?",
+      "description": "What gets replies and meetings so far, and the one change to make.",
+      "arguments": []
+    }
+  ]
+}

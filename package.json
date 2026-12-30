@@ -1,0 +1,21 @@
+{
+  "name": "leo-by-revexa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sales skills and MCP servers for Leo by Revexa: find buyers with a reason to talk now, prepare meetings and answer replies from your AI app.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamrevexa/leo-by-revexa.git"
+  },
+  "scripts": {
+    "docs": "node scripts/build-docs.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test",
+    "check:live": "node scripts/check-live.mjs"
+  }
+}

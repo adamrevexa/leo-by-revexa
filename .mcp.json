@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "leo": {
+      "type": "http",
+      "url": "https://revexa.io/api/mcp/leo"
+    },
+    "revexa-signals": {
+      "type": "http",
+      "url": "https://revexa.io/api/mcp"
+    }
+  }
+}

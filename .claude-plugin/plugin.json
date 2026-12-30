@@ -1,0 +1,22 @@
+{
+  "name": "leo",
+  "version": "1.0.0",
+  "description": "Sales skills and MCP servers for Leo by Revexa: find buyers with a reason to talk now, prepare meetings and answer replies from your AI app.",
+  "author": {
+    "name": "Revexa",
+    "email": "hey@revexa.io",
+    "url": "https://revexa.io"
+  },
+  "homepage": "https://revexa.io/en/docs/leo-in-claude",
+  "repository": "https://github.com/adamrevexa/leo-by-revexa",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://revexa.io/en/privacy",
+  "keywords": [
+    "sales",
+    "prospecting",
+    "buying-signals",
+    "outreach",
+    "meetings",
+    "mcp"
+  ]
+}

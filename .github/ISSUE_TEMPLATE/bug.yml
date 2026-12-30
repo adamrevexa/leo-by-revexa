@@ -1,0 +1,24 @@
+name: Something doesn't work
+description: Connecting, signing in, or a skill that goes wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out names, messages and other personal data. Security problems go to hey@revexa.io instead.
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options: [Claude web or desktop, Claude Code, Grok, ChatGPT, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you ask, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?

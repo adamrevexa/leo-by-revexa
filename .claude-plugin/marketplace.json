@@ -1,0 +1,15 @@
+{
+  "name": "revexa",
+  "owner": {
+    "name": "Revexa",
+    "email": "hey@revexa.io"
+  },
+  "description": "Sales plugins from Revexa, the company behind Leo.",
+  "plugins": [
+    {
+      "name": "leo",
+      "source": "./",
+      "description": "Sales skills and MCP servers for Leo by Revexa: find buyers with a reason to talk now, prepare meetings and answer replies from your AI app."
+    }
+  ]
+}

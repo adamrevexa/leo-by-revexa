@@ -1,0 +1,15 @@
+name: Suggest a skill
+description: A sales job Leo should be better at
+labels: [skill]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What do you want to get done?
+      placeholder: Every Friday I need to ...
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: What does a great result look like?
