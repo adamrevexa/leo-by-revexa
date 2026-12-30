@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
-## 1.0.0 (not released yet)
+## 1.0.0 (2026-12-30)
 
 - 15 sales skills for Leo by Revexa
 - Plugin and marketplace for Claude Code, with both MCP servers

@@ -14,9 +14,6 @@ Leo finds companies with a dated reason to talk now, writes to the right person,
 
 ![Leo answers what to do today, with a meeting, a reply and a new lead](assets/today.png)
 
-> [!NOTE]
-> **Rolling out now.** Version 1.0 of this repo follows Leo's next release. Until it is live, connect with Claude. Sign-in from ChatGPT and Grok, autopilot from the chat, and the tools `leo_today`, `leo_prepare` and `leo_more_like` arrive with the release.
-
 ## What Leo does
 
 - **Finds buyers.** Companies that fit, with a dated reason to talk now, and the right person there.
