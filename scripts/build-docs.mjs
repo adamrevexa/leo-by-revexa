@@ -47,7 +47,7 @@ const GROUPS = [
   ["Every day", ["sales-day", "answer-replies", "review-inbox"]],
   ["Meetings", ["meeting-prep", "book-the-meeting", "after-the-meeting"]],
   ["Find companies", ["find-lookalikes", "find-buy-ready-companies", "start-a-mission", "watch-accounts", "market-signals"]],
-  ["Get better", ["write-better-messages", "pipeline-review", "set-up-leo"]],
+  ["Get better", ["run-on-autopilot", "write-better-messages", "pipeline-review", "set-up-leo"]],
 ];
 const grouped = GROUPS.flatMap(([, names]) => names);
 const missing = skillNames().filter((n) => !grouped.includes(n));

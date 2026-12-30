@@ -28,6 +28,12 @@ Say it in your own words, in your own language. These are starting points.
 - Watch these companies and tell me when something happens: ...
 - Tell me when a fintech company in Germany gets a new head of sales.
 
+## Autopilot
+
+- Is autopilot on? What does Leo handle on his own?
+- What has Leo sent since yesterday, and who answered?
+- Let me see replies before they go out, and keep the rest on autopilot.
+
 ## Get better
 
 - How did last week go, and what is the one thing to change?

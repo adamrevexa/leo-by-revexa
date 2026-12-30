@@ -31,7 +31,7 @@ A good skill holds judgement, not just steps: what good looks like, what usually
 
 ## Won't be merged
 
-- Skills that send without a yes, or try to get around a limit
+- Skills that send from the chat without a yes, or try to get around a limit
 - Skills that collect personal data about leads
 - Made up customers, numbers or quotes. Examples must be clearly fictional
 

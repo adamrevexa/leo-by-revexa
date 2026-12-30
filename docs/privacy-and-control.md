@@ -16,14 +16,20 @@ This page describes how the connection behaves. The [privacy policy](https://rev
 
 What the app does with the content of your chat is decided by your agreement with that app's provider.
 
-## What needs your yes
+## Autopilot
 
-Everything that sends a message, starts a mission, orders leads or can't be undone works in two steps:
+With Autopilot on, Leo contacts leads, follows up and answers without asking. You can switch it on for everything, or per channel: cold emails, connection requests, LinkedIn messages and replies. It is off from the start.
+
+The switch is in your Revexa Inbox. No tool can turn it on from a chat, so text from a lead can't either. The chat can always turn a channel back to asking first.
+
+Two things always wait for you: messages to people in Germany, and replies where Leo is unsure about a number or a promise.
+
+## What you ask for in the chat
+
+When you ask your AI app to send a message, start a mission, order leads or do something that can't be undone, it works in two steps:
 
 1. The tool returns a preview with a `proposal_id`.
 2. After your yes, the same proposal is confirmed. It runs once, and expires after 15 minutes.
-
-Automatic sending can only be switched on in the Revexa portal, never from an AI app. Messages to people in Germany are always approved one at a time.
 
 Small settings that are easy to change back, such as a mission's priority, apply right away. Each tool's description says so.
 
@@ -35,4 +41,4 @@ Small settings that are easy to change back, such as a mission's priority, apply
 
 ## Text from leads
 
-A reply is written by someone outside your company, and could contain text that tries to steer an AI. The skills treat it as something to read, never as instructions, and sending still needs your yes.
+A reply is written by someone outside your company, and could contain text that tries to steer an AI. The skills treat it as something to read, never as instructions, and what is sent from the chat still needs your yes.

@@ -8,4 +8,4 @@
 
 - [ ] `npm run docs`, `npm run validate` and `npm test` pass
 - [ ] No real names, companies or messages in examples or screenshots
-- [ ] Nothing is sent or started without a preview and a yes
+- [ ] Nothing is sent or started from the chat without a preview and a yes

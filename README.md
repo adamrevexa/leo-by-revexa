@@ -4,11 +4,11 @@
 
 # Leo by Revexa
 
-**Your sales day, inside the AI app you already use.**
+**Your sales day, inside Claude, ChatGPT and Grok.**
 
-Leo finds companies with a dated reason to talk now, writes to the right person, and helps you book the meeting. You say yes before anything goes out.
+Leo finds companies with a dated reason to talk now, writes to the right person, and helps you book the meeting. Run him on autopilot, or say yes to each message first.
 
-[Quick start](#quick-start) · [Skills](#skills) · [Tools](docs/tools.md) · [Privacy and control](docs/privacy-and-control.md) · [Troubleshooting](docs/troubleshooting.md)
+[Quick start](#quick-start) · [Skills](#skills) · [Autopilot](#autopilot) · [Tools](docs/tools.md) · [Privacy and control](docs/privacy-and-control.md) · [Troubleshooting](docs/troubleshooting.md)
 
 </div>
 
@@ -54,13 +54,20 @@ Start Claude Code, run `/mcp`, choose **leo** and sign in. Then ask, or run a sk
 
 [Full guide for Claude](docs/install/claude.md)
 
-### Other apps
+### ChatGPT
 
-| App | Status | Guide |
-| --- | --- | --- |
-| Claude, Claude Code | Works | [Claude](docs/install/claude.md) |
-| Grok | In testing | [Grok](docs/install/grok.md) |
-| ChatGPT | In testing | [ChatGPT](docs/install/chatgpt.md) |
+1. Open **Plugins**, click the plus and choose **Add custom MCP server**.
+2. Paste `https://revexa.io/api/mcp/leo`.
+3. Sign in with Revexa, then type `@` in a new chat and choose Leo.
+
+For ChatGPT Business, Enterprise and Edu. [Full guide for ChatGPT](docs/install/chatgpt.md)
+
+### Grok
+
+1. Go to [grok.com/connectors](https://grok.com/connectors) and choose **New Connector → Custom**.
+2. Paste `https://revexa.io/api/mcp/leo` and sign in with Revexa.
+
+[Full guide for Grok](docs/install/grok.md)
 
 ### Try it without an account
 
@@ -108,11 +115,26 @@ A skill teaches your AI app how to do one sales job well with Leo: which tool to
 
 | Skill | What it does |
 | --- | --- |
+| [run-on-autopilot](skills/run-on-autopilot/SKILL.md) | Decide how much Leo by Revexa should do on his own, get autopilot switched on, and follow what he does. |
 | [write-better-messages](skills/write-better-messages/SKILL.md) | Write or improve cold outreach messages in Leo by Revexa so they earn a reply: a real reason, plain words, one easy question. |
 | [pipeline-review](skills/pipeline-review/SKILL.md) | Review outreach results in Leo by Revexa and find the one change most likely to bring more meetings. |
 | [set-up-leo](skills/set-up-leo/SKILL.md) | Get started with Leo by Revexa: work out who to sell to from a website, connect channels and start the first mission. |
 
 <!-- skills:end -->
+
+## Autopilot
+
+You don't have to say yes to every message. Switch on **Autopilot** in Revexa and Leo contacts leads, follows up and answers on his own. Then the chat is where you follow the results and get ready for meetings.
+
+| | Autopilot on | Autopilot off |
+| --- | --- | --- |
+| New leads | Leo writes and sends | You see each message first |
+| Follow ups and replies | Leo handles them | You see each one first |
+| Your part | Take the meetings | Say yes, change or skip |
+
+You can also mix: let Leo send connection requests on his own, and keep the replies for yourself. Ask *"Is autopilot on?"* and Leo answers with the state and a link to the switch.
+
+The switch is in Revexa and not in the chat, so nothing a lead writes can ever turn it on. Messages to people in Germany always wait for you.
 
 ## How it works
 
@@ -124,10 +146,11 @@ flowchart LR
   WS -->|facts with dates and sources| App
   App -->|preview| You
   You -->|yes| Leo
+  Leo -->|autopilot: writes, follows up, answers| Leads
 ```
 
 - **Proof first.** A signal comes with its date, and a link when there is one. When Leo doesn't know, he says so.
-- **Two steps to act.** Sending a message or starting a mission returns a preview. It happens only after your yes.
+- **Autopilot or hands on.** You choose how much Leo does on his own. What you ask for in the chat is always shown first.
 - **Private by default.** Your AI app sees companies and roles. Leads' names stay hidden unless you switch them on, and contact details are never shared.
 
 ## What's in the repo
