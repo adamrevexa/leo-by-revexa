@@ -173,7 +173,7 @@ flowchart LR
 ```
 
 - **Proof first.** A signal comes with its date, and a link when there is one. When Leo doesn't know, he says so.
-- **Autopilot or hands on.** You choose how much Leo does on his own. What you ask for in the chat is always shown first.
+- **Autopilot or hands on.** You choose how much Leo does on his own. Bigger things you ask for in the chat are shown first.
 - **Private by default.** Your AI app sees companies and roles. Leads' names stay hidden unless you switch them on, and contact details are never shared.
 
 ## What's in the repo

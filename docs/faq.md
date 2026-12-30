@@ -78,7 +78,7 @@ Yes. Each person connects their own app with their own sign-in.
 
 ### Can my AI app send something by mistake?
 
-What you ask for in the chat is shown first and needs your yes. The yes covers exactly what you saw, works once and expires after 15 minutes. Some apps also ask before they use a tool. Keep that on for tools that change things.
+Everything you ask it to send is shown first and needs your yes, unless autopilot is on. So is anything that can't be undone. The yes covers exactly what you saw, works once and expires after 15 minutes. Some apps also ask before they use a tool. Keep that on for tools that change things.
 
 ### Can a lead trick the AI?
 
