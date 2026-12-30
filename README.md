@@ -8,11 +8,24 @@
 
 Leo finds companies with a dated reason to talk now, writes to the right person, and helps you book the meeting. Run him on autopilot, or say yes to each message first.
 
-[Quick start](#quick-start) · [Skills](#skills) · [Autopilot](#autopilot) · [Tools](docs/tools.md) · [Privacy and control](docs/privacy-and-control.md) · [Troubleshooting](docs/troubleshooting.md)
+[What is Leo?](docs/what-is-leo.md) · [Set up](docs/setup.md) · [Tutorial](docs/tutorial.md) · [Questions and answers](docs/faq.md) · [Skills](#skills) · [Tools](docs/tools.md)
 
 </div>
 
 ![Leo answers what to do today, with a meeting, a reply and a new lead](assets/today.png)
+
+> [!NOTE]
+> **Rolling out now.** Version 1.0 of this repo follows Leo's next release. Until it is live, connect with Claude. Sign-in from ChatGPT and Grok, autopilot from the chat, and the tools `leo_today`, `leo_prepare` and `leo_more_like` arrive with the release.
+
+## What Leo does
+
+- **Finds buyers.** Companies that fit, with a dated reason to talk now, and the right person there.
+- **Writes and follows up.** From your own LinkedIn and mailbox, in the lead's language.
+- **Answers replies.** And sends your booking link when someone wants to meet.
+- **Prepares you.** A briefing before each meeting, with everything said so far.
+- **Runs on autopilot,** or asks you first. You choose, and change your mind, in the chat.
+
+[What Leo is, how he works and everything he can do](docs/what-is-leo.md)
 
 ## Ask Leo
 
@@ -32,6 +45,8 @@ Leo finds companies with a dated reason to talk now, writes to the right person,
 Made up companies in all pictures. More to ask in [examples/prompts.md](examples/prompts.md), and a full conversation in [a morning with Leo](examples/a-morning-with-leo.md).
 
 ## Quick start
+
+New to Leo? The [setup guide](docs/setup.md) takes you through every step, and the [tutorial](docs/tutorial.md) from an idea to a meeting.
 
 You need a Revexa account. The [free plan](https://revexa.io/en/pricing) works. There are no API keys: you sign in with your account.
 
@@ -115,7 +130,7 @@ A skill teaches your AI app how to do one sales job well with Leo: which tool to
 
 | Skill | What it does |
 | --- | --- |
-| [run-on-autopilot](skills/run-on-autopilot/SKILL.md) | Decide how much Leo by Revexa should do on his own, get autopilot switched on, and follow what he does. |
+| [run-on-autopilot](skills/run-on-autopilot/SKILL.md) | Decide how much Leo by Revexa should do on his own, switch autopilot on or off for everything, one channel or one mission, and follow what he does. |
 | [write-better-messages](skills/write-better-messages/SKILL.md) | Write or improve cold outreach messages in Leo by Revexa so they earn a reply: a real reason, plain words, one easy question. |
 | [pipeline-review](skills/pipeline-review/SKILL.md) | Review outreach results in Leo by Revexa and find the one change most likely to bring more meetings. |
 | [set-up-leo](skills/set-up-leo/SKILL.md) | Get started with Leo by Revexa: work out who to sell to from a website, connect channels and start the first mission. |
@@ -124,7 +139,7 @@ A skill teaches your AI app how to do one sales job well with Leo: which tool to
 
 ## Autopilot
 
-You don't have to say yes to every message. Switch on **Autopilot** in Revexa and Leo contacts leads, follows up and answers on his own. Then the chat is where you follow the results and get ready for meetings.
+You don't have to say yes to every message. Switch on **autopilot** and Leo contacts leads, follows up and answers on his own. Then the chat is where you follow the results and get ready for meetings.
 
 | | Autopilot on | Autopilot off |
 | --- | --- | --- |
@@ -132,9 +147,17 @@ You don't have to say yes to every message. Switch on **Autopilot** in Revexa an
 | Follow ups and replies | Leo handles them | You see each one first |
 | Your part | Take the meetings | Say yes, change or skip |
 
-You can also mix: let Leo send connection requests on his own, and keep the replies for yourself. Ask *"Is autopilot on?"* and Leo answers with the state and a link to the switch.
+You can also mix: let Leo send connection requests on his own, and keep the replies for yourself.
 
-The switch is in Revexa and not in the chat, so nothing a lead writes can ever turn it on. Messages to people in Germany always wait for you.
+Everything happens in the chat:
+
+> Switch on autopilot.
+
+> Autopilot for everything except replies.
+
+> Switch off autopilot.
+
+Leo shows what he will handle before it goes on, and switches off right away. You can also choose per mission. Messages to people in Germany always wait for you. [More about control](docs/privacy-and-control.md)
 
 ## How it works
 
@@ -159,7 +182,7 @@ flowchart LR
 .claude-plugin/   plugin and marketplace files for Claude Code
 .mcp.json         the two MCP servers
 skills/           one folder per skill
-docs/             install guides, tools, privacy, troubleshooting
+docs/             what Leo is, setup, tutorial, questions, tools
 examples/         prompts and a worked example
 contract/         the servers' tool definitions, used by the tests
 registry/         entries for the MCP Registry
@@ -167,6 +190,19 @@ scripts/, tests/  checks that keep it all in step
 ```
 
 Leo's own code is not in this repo. This is the open part: how to connect, and how to sell well with it.
+
+## Guides
+
+| | |
+| --- | --- |
+| [What is Leo?](docs/what-is-leo.md) | How he works, and everything he can do |
+| [Set up Leo](docs/setup.md) | From no account to a working Leo |
+| [Tutorial](docs/tutorial.md) | From an idea to a meeting, step by step |
+| [Questions and answers](docs/faq.md) | Cost, safety, autopilot, languages and more |
+| [Prompts to try](examples/prompts.md) | Things to ask, by situation |
+| [Tools](docs/tools.md) | Every tool and argument |
+| [Privacy and control](docs/privacy-and-control.md) | What your AI app sees, and what needs a yes |
+| [Troubleshooting](docs/troubleshooting.md) | When something doesn't work |
 
 ## Contributing
 

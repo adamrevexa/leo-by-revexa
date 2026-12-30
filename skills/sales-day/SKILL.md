@@ -31,7 +31,7 @@ Turn "what should I do today?" into a short list that gets worked through, not j
 
 ## Autopilot
 
-`autopilot` says whether Leo sends on his own. With `on`, new leads and replies are handled, so spend the time on meetings and on what Leo couldn't settle. With `off` and many leads waiting, say once that autopilot exists and share `change_in_revexa`.
+`autopilot` says whether Leo sends on his own. With `on`, new leads and replies are handled, so spend the time on meetings and on what Leo couldn't settle. With `off` and many leads waiting, say once that autopilot exists and offer to switch it on with the `run-on-autopilot` skill.
 
 ## When the list is empty
 

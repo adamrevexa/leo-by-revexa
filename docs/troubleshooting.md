@@ -10,6 +10,8 @@
 | `leo_more_like` answers `company_not_known` | Leo has too few facts about that website. Try another customer, or describe the companies in words |
 | No meetings show up | Connect your booking calendar under **Connections** in Revexa |
 | Names show as `{first name}` | That is the default. See [privacy and control](privacy-and-control.md) |
+| Autopilot is on, but a message still waits | It is to someone in Germany, Leo is unsure about a number or a promise, or its mission is set to ask first |
+| Leo is on, but nothing is sent | Ask "What is Leo's status?" A channel may be missing, new and still slow, or the plan is the free one |
 | A skill doesn't start | Name it: `/leo:sales-day`. Check that the plugin is on with `/plugin` |
 
 ## Is the server up?

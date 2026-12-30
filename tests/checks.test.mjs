@@ -40,7 +40,11 @@ test("dashes and secrets are found", () => {
   assert.ok(looksSecret(`key ghp_${"a".repeat(30)}`) && !looksSecret("sk-learn"));
 });
 
-test("tools that only read are marked so, and names can't be switched on from the chat", () => {
+test("tools that only read are marked so, and autopilot can be steered from the chat", () => {
   for (const name of ["leo_today", "leo_prepare", "leo_status", "leo_leads", "leo_replies", "leo_report"]) assert.equal(tools.get(name).annotations.readOnlyHint, true, name);
-  assert.doesNotMatch(JSON.stringify([...tools.values()]), /show_names/i);
+  for (const name of ["leo_control", "leo_mission"]) {
+    const { inputSchema, annotations } = tools.get(name);
+    assert.ok(inputSchema.properties.action.enum.includes("autopilot"), name);
+    assert.ok(inputSchema.properties.proposal_id && !annotations.readOnlyHint, name);
+  }
 });

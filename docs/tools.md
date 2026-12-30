@@ -16,7 +16,7 @@ Your AI app picks the tools on its own. This page is for those who want to know 
 
 **What to do today.** Reads only.
 
-Answers what a salesperson should do today or who to contact first. One ordered list with what is closest to a booked meeting first: meetings in the next two days, replies that wait for an answer (what the lead wrote and Leo's suggested answer), people who said yes to a meeting but have no booked time, meetings that need an outcome, and the hottest waiting leads with their message. Each item says why, with the signal's date and source, and next holds the tool and arguments that act on it. autopilot says whether Leo sends on his own or asks first, with the link to change it. Reads only; nothing is sent.
+Answers what a salesperson should do today or who to contact first. One ordered list with what is closest to a booked meeting first: meetings in the next two days, replies that wait for an answer (what the lead wrote and Leo's suggested answer), people who said yes to a meeting but have no booked time, meetings that need an outcome, and the hottest waiting leads with their message. Each item says why, with the signal's date and source, and next holds the tool and arguments that act on it. autopilot says whether Leo sends on his own or asks first. Reads only; nothing is sent.
 
 Takes no arguments.
 
@@ -50,7 +50,7 @@ Turns your best customers into a mission: Leo looks at one to five customer webs
 
 **Leo's status.** Reads only.
 
-The current state of Leo in your Revexa workspace: whether Leo is running, the plan with leads left and extra lead credits (searches never use credits), connected channels, what waits for you in the Inbox, whether autopilot is on and the link to change it, the missions with their funnel, and company searches started from your AI app.
+The current state of Leo in your Revexa workspace: whether Leo is running, the plan with leads left and extra lead credits (searches never use credits), connected channels, what waits for you in the Inbox, whether autopilot is on, the missions with their funnel, and company searches started from your AI app.
 
 Takes no arguments.
 
@@ -129,11 +129,11 @@ Finds the right people at companies from the latest list shown by leo_find_compa
 
 **Create or change a mission.** Can change things. Bigger changes show a preview first.
 
-A mission is a search Leo runs for a while next to who you sell to, for example 50 fintech companies in Norway that are hiring SDRs. action create: describe the companies in words, with optional cadence, duration and target_leads; it returns a preview and a proposal_id, and the mission starts only when the same tool is called with proposal_id and confirm: true. What the description says companies are doing (hiring salespeople, raising money, growing, advertising) is a requirement, shown in the preview: companies without proof of it are never delivered. With target_leads Leo hunts right away and the mission runs until they are handed over; without it, it runs for the duration. One mission proposal waits at a time, so confirm one before asking for the next. The other actions act on mission_id from leo_status. pause, resume, extend (with duration), priority (high, normal or low) and set_target (target_leads, 0 for no limit) apply right away. outreach sets the mission's channels and writing_notes (without either it shows them); outreach, end and remove take two steps, like create. How many missions run at once depends on the plan. sequence shows the mission's steps (connection request, LinkedIn messages, emails and follow-ups), or with sequence_words builds a draft from the customer's words; a draft with questions can't be saved until they are answered, and facts, links and prices are never made up.
+A mission is a search Leo runs for a while next to who you sell to, for example 50 fintech companies in Norway that are hiring SDRs. action create: describe the companies in words, with optional cadence, duration and target_leads; it returns a preview and a proposal_id, and the mission starts only when the same tool is called with proposal_id and confirm: true. What the description says companies are doing (hiring salespeople, raising money, growing, advertising) is a requirement, shown in the preview: companies without proof of it are never delivered. With target_leads Leo hunts right away and the mission runs until they are handed over; without it, it runs for the duration. One mission proposal waits at a time, so confirm one before asking for the next. The other actions act on mission_id from leo_status. pause, resume, extend (with duration), priority (high, normal or low) and set_target (target_leads, 0 for no limit) apply right away. outreach sets the mission's channels and writing_notes (without either it shows them); outreach, end and remove take two steps, like create. autopilot sets whether this mission sends on its own (on, in two steps), asks first (off) or follows the account (as_account). daily_limits sets how many emails, connection requests and messages the mission may send a day, within what your channels can handle; without numbers it shows them. How many missions run at once depends on the plan. sequence shows the mission's steps (connection request, LinkedIn messages, emails and follow-ups), or with sequence_words builds a draft from the customer's words; a draft with questions can't be saved until they are answered, and facts, links and prices are never made up.
 
 | Argument | Values | |
 | --- | --- | --- |
-| `action` | `create`, `pause`, `resume`, `end`, `extend`, `priority`, `set_target`, `outreach`, `sequence`, `remove` |  |
+| `action` | `create`, `pause`, `resume`, `end`, `extend`, `priority`, `set_target`, `outreach`, `sequence`, `autopilot`, `daily_limits`, `remove` |  |
 | `description` | string | create: which companies the mission looks for, in words (at most 600 characters). |
 | `cadence` | `daily`, `weekly` |  |
 | `duration` | `2w`, `1m`, `3m`, `open` | 2 weeks, 1 month, 3 months or until stopped. |
@@ -142,6 +142,10 @@ A mission is a search Leo runs for a while next to who you sell to, for example 
 | `writing_notes` | string | outreach: what Leo should follow when he writes for this mission, such as the offer, the tone or words to avoid (at most 1,200 characters). |
 | `sequence_words` | string | sequence: how the mission should reach out, or what to change in it, in the customer's own words: channels, how many follow-ups, the days between them and what each should say (at most 1,500 characters). Leave it out to see the steps. |
 | `mission_id` | string |  |
+| `autopilot` | `on`, `off`, `as_account` | autopilot: the mission's own setting. |
+| `emails_per_day` | integer | daily_limits: emails a day, -1 for no number of its own. |
+| `requests_per_day` | integer | daily_limits: connection requests a day, -1 for no number of its own. |
+| `messages_per_day` | integer | daily_limits: LinkedIn messages a day, -1 for no number of its own. |
 | `priority` | `high`, `normal`, `low` |  |
 | `proposal_id` | string | The proposal_id from the preview, to carry it out. |
 | `confirm` | boolean | true together with proposal_id carries out the proposal. |
@@ -150,7 +154,7 @@ A mission is a search Leo runs for a while next to who you sell to, for example 
 
 **List leads.** Reads only.
 
-Your leads, filtered by mission and status. Each lead has the company, the buyer's role, the signal type and date, heat from 0 to 3 (with the new plans also buy_ready from 1 to 4: 1 fits with no signal, 2 fits and something is moving, 3 buy-ready, 4 very buy-ready), the match score and a link that opens it in Revexa; detail detailed adds the signal at company level and Leo's angle. status waiting lists what waits in your Inbox, each with a card_id for leo_review and the message, with the person's name written as {first name}. Names, email addresses, phone numbers, profile links, photos and cities are never included. At most 25 per page.
+Your leads, filtered by mission and status. Each lead has the company, the buyer's role, the signal type and date, heat from 0 to 3 (with the new plans also buy_ready from 1 to 4: 1 fits with no signal, 2 fits and something is moving, 3 buy-ready, 4 very buy-ready), the match score and a link that opens it in Revexa; detail detailed adds the signal at company level and Leo's angle. status waiting lists what waits in your Inbox, each with a card_id for leo_review and the message, with the person's name written as {first name}. Email addresses, phone numbers, profile links, photos and cities are never included, and names only when the customer has switched them on. At most 25 per page.
 
 | Argument | Values | |
 | --- | --- | --- |
@@ -166,13 +170,14 @@ Your leads, filtered by mission and status. Each lead has the company, the buyer
 
 **Send, skip or rewrite a waiting lead.** Can change things. Bigger changes show a preview first.
 
-Acts on what waits in your Inbox (card_id from leo_leads with status waiting). approve sends one card (a connection request, a LinkedIn message or an email); approve_many sends several new leads at once, those in card_ids or the first 25 waiting, and the preview shows every message; skip sets it aside, with an optional reason; never_contact stops all contact with the person for good; rewrite changes the message from an instruction, or to your exact new_text (write {first name} where the name goes), and sends nothing; undo reverses your latest skip. Two steps: the first call returns a preview and a proposal_id, and nothing happens until the same tool is called with proposal_id and confirm: true. A message to someone in Germany is approved on its own, one at a time, and never sent automatically or with approve_many.
+Acts on what waits in your Inbox (card_id from leo_leads with status waiting). approve sends one card (a connection request, a LinkedIn message or an email); approve_many sends several new leads at once, those in card_ids or the first 25 waiting, and the preview shows every message; skip sets it aside, with an optional reason; never_contact stops all contact with the person for good; rewrite changes the message from an instruction, or to your exact new_text (write {first name} where the name goes), and sends nothing; undo reverses your latest skip. snooze puts a LinkedIn card aside and it comes back by itself after days; it applies right away. The others take two steps: the first call returns a preview and a proposal_id, and nothing happens until the same tool is called with proposal_id and confirm: true. A message to someone in Germany is approved on its own, one at a time, and never sent automatically or with approve_many.
 
 | Argument | Values | |
 | --- | --- | --- |
-| `action` | `approve`, `approve_many`, `skip`, `never_contact`, `rewrite`, `undo` |  |
+| `action` | `approve`, `approve_many`, `skip`, `snooze`, `never_contact`, `rewrite`, `undo` |  |
 | `card_id` | string |  |
 | `card_ids` | list of strings | approve_many: which cards (default: the first 25 that wait). |
+| `days` | `1`, `3`, `7`, `14`, `30` | snooze: days until it comes back (default 3). |
 | `reason` | `wrong_business`, `wrong_size`, `wrong_role`, `known`, `timing`, `weak_signal`, `draft_wrong`, `competitor` | skip: why, as one of the keys. |
 | `reason_words` | string | skip: why, in your own words (at most 300 characters). |
 | `instruction` | string | rewrite: how to change the message (at most 400 characters). |
@@ -209,11 +214,11 @@ send sends Leo's answer to one reply (reply_id from leo_replies); edit replaces 
 
 **Control Leo.** Can change things. Bigger changes show a preview first.
 
-Changes how Leo works. pause (optional until, a date YYYY-MM-DD) and resume stop or start Leo's outreach; exclude_company stops all contact with everyone at a company for good; set_approval with value approve makes an action type wait for your approval, and with value auto gives the link where the customer switches on autopilot, so Leo sends on his own (the switch is in Revexa); people_per_company sets one, or everyone with a role you sell to; note saves a note Leo follows in messages to a company or to the person behind a lead_id; notes lists the notes and forget_note (note_id) removes one; more_people finds more people at a company where you already have a lead; morning_brief turns the morning summary in iMessage or Slack on or off; lead_delivery with value all_now hands over all of the plan's leads left this period right away (for doing the outreach yourself), and spread (the default) spreads them over the month. pause, resume, exclude_company, note, forget_note, more_people and people_per_company everyone take two steps: a preview with a proposal_id (for note: how many waiting messages Leo will rewrite), then the same tool with proposal_id and confirm: true. set_goal sets or changes the one outreach goal (for example 20 meetings by a date) and returns the plan to reach it; changing only the number or date of the current goal keeps what is reached so far. clear_goal removes it, in two steps. leo_status shows the goal and how it goes. meetings lists meetings that have passed and wait for whether they took place; meeting_outcome records it (it counts under results). timezone sets the platform timezone (quiet hours, the morning brief; leads are contacted in their own working hours either way). message_settings shows or changes where and when Leo messages you on his own, and urgent things by email when no chat channel is connected; without arguments it shows them.
+Changes how Leo works. pause (optional until, a date YYYY-MM-DD) and resume stop or start Leo's outreach; exclude_company stops all contact with everyone at a company for good; autopilot with on true lets Leo contact leads, follow up and answer on his own, for everything or for one action_type; on false makes him ask first again, right away; without on it shows the state (set_approval does the same for one action_type). lead_names with on shows or hides leads' names in the connected AI apps. add_to_crm adds leads (lead_ids) to the connected CRM; people_per_company sets one, or everyone with a role you sell to; note saves a note Leo follows in messages to a company or to the person behind a lead_id; notes lists the notes and forget_note (note_id) removes one; more_people finds more people at a company where you already have a lead; morning_brief turns the morning summary in iMessage or Slack on or off; lead_delivery with value all_now hands over all of the plan's leads left this period right away (for doing the outreach yourself), and spread (the default) spreads them over the month. pause, resume, autopilot on, lead_names on, add_to_crm, exclude_company, note, forget_note, more_people and people_per_company everyone take two steps: a preview with a proposal_id (for note: how many waiting messages Leo will rewrite), then the same tool with proposal_id and confirm: true. set_goal sets or changes the one outreach goal (for example 20 meetings by a date) and returns the plan to reach it; changing only the number or date of the current goal keeps what is reached so far. clear_goal removes it, in two steps. leo_status shows the goal and how it goes. meetings lists meetings that have passed and wait for whether they took place; meeting_outcome records it (it counts under results). timezone sets the platform timezone (quiet hours, the morning brief; leads are contacted in their own working hours either way). message_settings shows or changes where and when Leo messages you on his own, and urgent things by email when no chat channel is connected; without arguments it shows them.
 
 | Argument | Values | |
 | --- | --- | --- |
-| `action` | `pause`, `resume`, `exclude_company`, `set_approval`, `people_per_company`, `note`, `notes`, `forget_note`, `more_people`, `morning_brief`, `lead_delivery`, `set_goal`, `clear_goal`, `meetings`, `meeting_outcome`, `timezone`, `message_settings` |  |
+| `action` | `pause`, `resume`, `autopilot`, `lead_names`, `add_to_crm`, `exclude_company`, `set_approval`, `people_per_company`, `note`, `notes`, `forget_note`, `more_people`, `morning_brief`, `lead_delivery`, `set_goal`, `clear_goal`, `meetings`, `meeting_outcome`, `timezone`, `message_settings` |  |
 | `meeting_id` | string | meeting_outcome: the meeting, from meetings. |
 | `held` | boolean | meeting_outcome: true when the meeting took place, false when it didn't. |
 | `place` | string | timezone: the city or country as the customer wrote it. |
@@ -235,7 +240,8 @@ Changes how Leo works. pause (optional until, a date YYYY-MM-DD) and resume stop
 | `lead_id` | string | note: the lead the note is about. |
 | `note` | string | note: what Leo should follow, in your own words (at most 400 characters). |
 | `scope` | `company`, `person` | note: the whole company, or only the person. |
-| `on` | boolean | morning_brief: on or off. |
+| `on` | boolean | autopilot, lead_names or morning_brief: on or off. |
+| `lead_ids` | list of strings | add_to_crm: the leads, from leo_leads. |
 | `proposal_id` | string | The proposal_id from the preview, to carry it out. |
 | `confirm` | boolean | true together with proposal_id carries out the proposal. |
 

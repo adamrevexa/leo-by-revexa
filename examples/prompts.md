@@ -30,9 +30,13 @@ Say it in your own words, in your own language. These are starting points.
 
 ## Autopilot
 
+- Switch on autopilot.
 - Is autopilot on? What does Leo handle on his own?
 - What has Leo sent since yesterday, and who answered?
 - Let me see replies before they go out, and keep the rest on autopilot.
+- Run the UK mission on autopilot, and ask me about the others.
+- Send at most 20 emails a day in that mission.
+- Switch off autopilot.
 
 ## Get better
 

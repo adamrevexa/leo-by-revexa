@@ -13,7 +13,7 @@ From nothing to a first list of leads, in one sitting.
 1. Call `leo_status`. Skip what is already done.
 2. **Who to sell to.** Call `leo_setup` with the `website`. Confirm the preview, and expect up to two minutes. Read the result back and ask what is wrong with it. Change it with `leo_setup` and `change`, in the person's words.
 3. **Channels.** Call `leo_connect` and share the links. LinkedIn can be started here with `connect: "linkedin"`. Signing in happens on LinkedIn's own page.
-4. **Autopilot or hands on.** Ask how much Leo should do on his own. From the start every message waits for a yes. With autopilot on, Leo contacts, follows up and answers by himself. Share the link `change_in_revexa` from `leo_status`, or see the `run-on-autopilot` skill.
+4. **Autopilot or hands on.** Ask how much Leo should do on his own. From the start every message waits for a yes. With autopilot on, Leo contacts, follows up and answers by himself. Switch it on with `leo_control`, action `autopilot`, or see the `run-on-autopilot` skill.
 5. **First search.** Use `leo_find_companies` with a description that fits, so they see real companies before deciding anything else.
 6. **First mission.** Continue with the `start-a-mission` skill.
 7. **A goal.** Offer `leo_control`, action `set_goal`, for example a number of meetings by a date.

@@ -19,6 +19,7 @@ A mission is a search Leo runs over time. Its quality is decided by the descript
 3. Read the preview back. Point out which conditions are requirements: companies without proof of those are never delivered.
 4. After a yes, confirm with the `proposal_id`.
 5. Offer to shape the outreach: `outreach` with `channels` and `writing_notes`, or `sequence` with `sequence_words`.
+6. Ask whether the mission should run on autopilot or ask first: action `autopilot`.
 
 ## Sharp and vague descriptions
 
@@ -31,7 +32,7 @@ A requirement narrows the search. With more than two, warn that the flow may be 
 
 ## Changing a mission
 
-Get the `mission_id` from `leo_status`. `pause`, `resume`, `extend`, `priority` and `set_target` apply right away, so repeat the change back before calling. `outreach`, `end` and `remove` show a preview first.
+Get the `mission_id` from `leo_status`. `pause`, `resume`, `extend`, `priority` and `set_target` apply right away, so repeat the change back before calling. `daily_limits` sets how much it sends a day and applies right away. `outreach`, `end`, `remove` and `autopilot` on show a preview first.
 
 ## Rules
 

@@ -22,6 +22,7 @@ Go through waiting messages fast, without letting a weak one out.
 ## Good to know
 
 - Messages to people in Germany are approved one at a time.
+- Right lead, wrong week? Use action `snooze` with `days`. It comes back by itself, and works for LinkedIn messages and requests.
 - `never_contact` stops contact with a person for good. `undo` only reverses the latest skip.
 - If the same reason to skip comes up three times, the search is off, not the leads. Suggest a change with `leo_setup` or to the mission.
 
